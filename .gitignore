@@ -1,0 +1,6 @@
+# Never commit participant data
+data/
+*_2*-*.json
+!sessions/*.json
+.DS_Store
+node_modules/

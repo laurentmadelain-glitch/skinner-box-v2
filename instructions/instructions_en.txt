@@ -1,0 +1,78 @@
+// =====================================================================
+// Participant instructions — English version
+// =====================================================================
+// This file holds ALL the text the participant reads. Edit it with any
+// plain-text editor, without touching the code.
+//
+// How to write it:
+//   [screen: name]  starts a screen ([ecran: name] works too). The name
+//                   (no spaces) is the one used in the session file:
+//                   start_instructions, the instructions of a phase,
+//                   end_instructions. The same names must exist in the
+//                   French version.
+//   # Title         a title; ## Subtitle for a smaller one
+//   **bold**        bold text; *italic* for italics
+//   - item          a bulleted list
+//   {variable}      replaced by a value when the screen is shown:
+//                   {points_total}  points earned since the start
+//                   {phase_points}  points earned in the previous phase
+//                   {phase_number}  number of the phase about to start
+//                   {phase_count}   number of phases in the session
+//                   {participant_id} participant code
+//                   or any variable set in "variables" in the session
+//                   file (here {duration_text})
+//   empty line      new paragraph
+//   // text         comment, never shown
+//
+//   [messages]      short interface texts (buttons, notices),
+//                   one per line: name = text
+// =====================================================================
+
+[messages]
+continue = Continue
+collect = Collect
+points = Points
+paused = The task is paused. Click the button to resume.
+resume = Resume
+saving = Saving your data, please wait…
+saved = Your data have been saved.
+downloaded = The data file has been downloaded to this computer.
+save_failed = Your data could not be sent. Please download the file and send it to the experimenter.
+download = Download the data file
+redirect = You will now be redirected to Prolific.
+end = The session is over. Thank you!
+stopped = The session has been stopped.
+prolific_missing = This study must be opened from Prolific.
+participant_code = Participant code
+start = Start
+
+[screen: welcome]
+# Welcome
+
+Thank you for taking part in this study. It lasts {duration_text}.
+
+Please sit comfortably and close other windows. You can respond with the **mouse** or with the **arrow keys**.
+
+[screen: task]
+# Your task
+
+Blue circles will appear on the screen. You may click on them as much as you like.
+
+From time to time, a **Collect** button appears: click it quickly to earn points. If it disappears before you click, the points are lost.
+
+- Keyboard: left arrow, up arrow and right arrow for the circles
+- Space bar to **Collect**
+
+Your goal is to earn as many points as possible.
+
+[screen: phase]
+## Part {phase_number} of {phase_count}
+
+You have {points_total} points.
+
+Click **Continue** when you are ready.
+
+[screen: end]
+# Thank you!
+
+You earned **{points_total} points** in total.

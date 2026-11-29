@@ -1,0 +1,38 @@
+{
+  "comment": "Démonstration du prototype : deux phases de VI sur une seule clé. Toutes les durées acceptent \"500 ms\", \"15 s\", \"3 min\" ou un nombre en ms.",
+  "session": "demo_vi",
+  "language": "fr",
+  "instructions_file": {
+    "fr": "instructions/instructions_fr.txt",
+    "en": "instructions/instructions_en.txt"
+  },
+  "input": ["mouse", "keyboard", "touch"],
+  "keyboard": {"left": "ArrowLeft", "center": "ArrowUp", "right": "ArrowRight", "collect": " "},
+  "inactive_keys": "greyed",
+  "show_points": true,
+  "response_consequence": {"feedback": 100, "refractory_period": 0, "cost": 0},
+  "reinforcer": {"points": 10, "collect_window": "3 s", "pause_during_collect": true},
+  "end": {"duration": "20 min"},
+  "data": {"destination": "auto"},
+  "prolific": {"completion_code": "REMPLACER_CODE_FIN", "stopped_code": "REMPLACER_CODE_ARRET"},
+  "variables": {"fr": {"duration_text": "environ 5 minutes"}, "en": {"duration_text": "about 5 minutes"}},
+  "start_instructions": ["welcome", "task"],
+  "end_instructions": ["end"],
+  "phases": [
+    {
+      "name": "vi10_left",
+      "comment": "VI 10 s sur la clé gauche ; les deux autres clés sont visibles mais inactives.",
+      "instructions": "phase",
+      "schedule": {"type": "VI", "mean": "10 s", "key": "left"},
+      "keys": {"center": "inactive", "right": "inactive"},
+      "end": {"duration": "2 min", "reinforcers": 20}
+    },
+    {
+      "name": "vi5_right",
+      "comment": "VI 5 s sur la clé droite, 20 points par renforcement.",
+      "instructions": "phase",
+      "schedule": {"type": "VI", "mean": "5 s", "key": "right", "points": 20},
+      "end": {"duration": "2 min"}
+    }
+  ]
+}

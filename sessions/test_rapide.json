@@ -1,0 +1,16 @@
+{
+  "comment": "Session très courte pour vérifier que tout marche (enregistrement, envoi à Pavlovia) : deux phases de 20 s.",
+  "session": "test_rapide",
+  "instructions_file": {
+    "fr": "instructions/instructions_fr.txt",
+    "en": "instructions/instructions_en.txt"
+  },
+  "reinforcer": {"points": 10, "collect_window": "3 s"},
+  "start_instructions": ["welcome"],
+  "end_instructions": ["end"],
+  "variables": {"fr": {"duration_text": "moins d'une minute"}, "en": {"duration_text": "less than a minute"}},
+  "phases": [
+    {"name": "vi3_left", "schedule": {"type": "VI", "mean": "3 s", "key": "left"}, "end": {"duration": "20 s"}},
+    {"name": "ext_center", "instructions": "phase", "schedule": {"type": "EXT", "key": "center"}, "end": {"duration": "20 s"}}
+  ]
+}

@@ -1,0 +1,113 @@
+/*
+ * style.css — look of the screen. Sizes use vmin (a fraction of the
+ * smaller side of the window) so that the keys keep the same proportions
+ * on every screen.
+ */
+:root {
+  --background: #1f2328;
+  --text: #f0f0f0;
+  --key: #3b82f6;
+  --key-flash: #bfdbfe;
+  --key-inactive: #5b6270;
+  --collect: #f59e0b;
+  --overlay: #ffffff;
+  --overlay-text: #1f2328;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.sb-app {
+  position: relative;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: 12vh 1fr auto 22vh;
+  align-items: center;
+  justify-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  overflow: hidden;
+}
+
+.sb-points { font-size: 4vmin; font-variant-numeric: tabular-nums; }
+.sb-stimulus { width: 60vmin; height: 100%; }
+
+.sb-keys {
+  display: flex;
+  gap: 10vmin;
+}
+
+.sb-key {
+  width: 18vmin;
+  height: 18vmin;
+  border-radius: 50%;
+  background: var(--key);
+  cursor: pointer;
+}
+.sb-key.sb-flash { background: var(--key-flash); }
+.sb-key.sb-inactive { background: var(--key-inactive); cursor: default; }
+.sb-key.sb-hidden { visibility: hidden; }
+
+.sb-collect {
+  font-size: 4vmin;
+  padding: 2vmin 6vmin;
+  border: none;
+  border-radius: 1.5vmin;
+  background: var(--collect);
+  color: #1f2328;
+  cursor: pointer;
+}
+.sb-collect[hidden] { display: none; }
+
+.sb-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.sb-overlay[hidden] { display: none; }
+.sb-overlay-box {
+  background: var(--overlay);
+  color: var(--overlay-text);
+  max-width: 720px;
+  width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  padding: 32px;
+  border-radius: 12px;
+  font-size: 18px;
+  line-height: 1.5;
+  user-select: text;
+}
+.sb-overlay-box h1 { font-size: 26px; margin-top: 0; }
+.sb-overlay-box h2 { font-size: 20px; }
+.sb-overlay-actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+
+.sb-button {
+  font-size: 18px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  background: var(--key);
+  color: #ffffff;
+  cursor: pointer;
+}
+.sb-button.sb-secondary { background: #4b5563; }
+.sb-field { display: flex; gap: 8px; align-items: center; margin-right: auto; }
+.sb-field input { font-size: 18px; padding: 6px 10px; }
+
+/* Experimenter pages (file choice, errors) */
+.sb-setup { max-width: 760px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
+.sb-errors li { margin-bottom: 8px; color: #fca5a5; }
+.sb-loading { text-align: center; margin-top: 40vh; }
