@@ -47,7 +47,7 @@ donnent un message en français qui nomme la phase et le champ.
 | `comment` | | texte libre, ignoré |
 | `instructions` | | écran(s) de consignes avant la phase |
 | `schedule` | obligatoire | le programme (voir ci-dessous) |
-| `keys` | clés du programme actives, autres masquées | par ex. `{"center": "inactive", "right": "inactive"}` pour montrer les autres clés grisées ; valeurs `active`, `inactive`, `hidden` |
+| `keys` | clés du programme actives, les autres visibles mais grisées | par ex. `{"right": "hidden"}` pour masquer une clé ; valeurs `active`, `inactive`, `hidden` |
 | `end` | obligatoire | `{"duration": "3 min", "reinforcers": 20, "responses": 500}` : le premier critère atteint termine la phase |
 | `show_points`, `response_consequence`, `reinforcer` | ceux de la session | remplacent, champ par champ, les valeurs de la session |
 

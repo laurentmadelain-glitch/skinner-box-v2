@@ -23,7 +23,7 @@
   "use strict";
   const SB = (globalThis.SB = globalThis.SB || {});
 
-  const SOFTWARE = { name: "skinner-box-v2", version: "0.2.1" };
+  const SOFTWARE = { name: "skinner-box-v2", version: "0.2.2" };
 
   function browserInfo() {
     // Only the name and version of the browser: the full "user agent" text
