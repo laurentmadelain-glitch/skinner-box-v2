@@ -29,7 +29,7 @@
   const DEFAULT_MESSAGES = {
     continue: "Continue",
     collect: "Collect",
-    points: "Points",
+    points: "Points:",
     paused: "The task is paused. Click the button to resume.",
     resume: "Resume",
     saving: "Saving your data, please wait…",

@@ -32,7 +32,7 @@
 [messages]
 continue = Continuer
 collect = Collecter
-points = Points
+points = Points :
 paused = La tâche est en pause. Cliquez sur le bouton pour reprendre.
 resume = Reprendre
 saving = Enregistrement de vos données, merci de patienter…
@@ -57,11 +57,11 @@ Installez-vous confortablement et fermez les autres fenêtres. Vous pouvez répo
 [ecran: task]
 # Votre tâche
 
-Des ronds bleus vont apparaître à l'écran. Vous pouvez cliquer dessus autant que vous voulez.
+Des cercles de points vont apparaître à l'écran. Dans l'un d'eux, un point est **rouge** : vous pouvez cliquer dessus autant que vous voulez. Il change de place après chaque clic.
 
 De temps en temps, un bouton **Collecter** apparaît : cliquez dessus rapidement pour gagner des points. S'il disparaît avant votre clic, les points sont perdus.
 
-- Clavier : flèche gauche, flèche haut et flèche droite pour les ronds
+- Clavier : flèche gauche, flèche haut et flèche droite pour les cercles de gauche, du milieu et de droite
 - Barre d'espace pour **Collecter**
 
 Votre objectif est de gagner le plus de points possible.

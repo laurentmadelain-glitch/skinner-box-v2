@@ -19,7 +19,7 @@ Chaque session produit **un seul fichier de données** JSON.
 | Fait | À venir |
 |---|---|
 | Programme VI (Fleshler-Hoffman, exponentiel, uniforme ; limited hold) et EXT | conc VI VI avec COD, DRL, DRH, chaîné, concurrent-chaîné, yoke |
-| 3 clés (gauche, milieu, droite), souris, clavier, tactile | zone de stimulus au-dessus des clés |
+| Interface de la V1 : 3 clés en cercles de 12 points, réponse sur le disque rouge qui se déplace, compteur de points et bouton Collect ; souris, clavier, tactile | zone de stimulus au-dessus des clés |
 | Points par phase ou par clé, coût par réponse, bouton « Collecter » avec fenêtre de temps | points négatifs par durée |
 | Période réfractaire, retour visuel sur la clé | contrôles « c'est un humain » (sauf le rejet des clics générés par script, déjà actif) |
 | Consignes en fichier texte FR/EN avec balises | quiz de compréhension |

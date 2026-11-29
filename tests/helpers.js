@@ -13,6 +13,7 @@ function fakeScreen() {
     setKeys() {}, setPointsVisible() {}, setPoints(n) { calls.push(["points", n]); },
     showCollect(v) { this.collectVisible = v; calls.push(["collect", v]); },
     flashKey(k) { calls.push(["flash", k]); },
+    moveTarget(k) { calls.push(["move", k]); },
     afterNextPaint(cb) { cb(0); },
   };
 }

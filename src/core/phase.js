@@ -182,7 +182,8 @@
       /** A click, touch or key press on one of the three keys. */
       keyResponse(key, now, input) {
         if (ended || suspendedSince !== null) return;
-        const where = { key, input_type: input.type, x: input.x, y: input.y };
+        const where = { key, input_type: input.type, x: input.x, y: input.y,
+          target_location: input.target_location === undefined ? null : input.target_location };
         const state = phase.keys[key];
         if (state !== "active") {
           counts.inactive_key_clicks++;
@@ -203,6 +204,7 @@
         lastResponse[key] = now;
         counts.responses[key] = (counts.responses[key] || 0) + 1;
         if (rc.feedback > 0) screen.flashKey(key, rc.feedback);
+        screen.moveTarget(key);
         if (rc.cost) credit(-rc.cost);
         const outcome = schedule.response(scheduleTime(now), key);
         logScheduleEvents(outcome, now);
@@ -231,7 +233,7 @@
       offKeyClick(now, input) {
         if (ended || suspendedSince !== null) return;
         counts.offkey_clicks++;
-        log({ event: "offkey_click", input_type: input.type, x: input.x, y: input.y }, now);
+        log({ event: "offkey_click", input_type: input.type, x: input.x, y: input.y, key_near: input.key_near || null }, now);
       },
 
       /** Freeze every clock (hidden tab, fullscreen exit). */

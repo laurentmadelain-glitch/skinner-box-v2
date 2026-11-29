@@ -31,7 +31,7 @@
 [messages]
 continue = Continue
 collect = Collect
-points = Points
+points = Points:
 paused = The task is paused. Click the button to resume.
 resume = Resume
 saving = Saving your data, please wait…
@@ -56,11 +56,11 @@ Please sit comfortably and close other windows. You can respond with the **mouse
 [screen: task]
 # Your task
 
-Blue circles will appear on the screen. You may click on them as much as you like.
+Circles of dots will appear on the screen. In one of them, one dot is **red**: you may click on it as much as you like. It moves after each click.
 
 From time to time, a **Collect** button appears: click it quickly to earn points. If it disappears before you click, the points are lost.
 
-- Keyboard: left arrow, up arrow and right arrow for the circles
+- Keyboard: left arrow, up arrow and right arrow for the left, middle and right circles
 - Space bar to **Collect**
 
 Your goal is to earn as many points as possible.

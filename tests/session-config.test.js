@@ -59,3 +59,11 @@ test("a key used by the schedule cannot be set inactive", () => {
   const errors = errorsOf({ phases: [Object.assign({ keys: { left: "inactive" } }, PHASE)] });
   assert.ok(errors.join().includes("doit rester active"));
 });
+
+test("operandum: defaults to alternating 12 h / 6 h; bad values are reported", () => {
+  const { config } = SB.sessionConfig.validate({ phases: [PHASE] }, "t");
+  assert.deepEqual(config.operandum, { placement: "alternate", position: 12 });
+  const errors = errorsOf({ operandum: { placement: "spiral", position: 13 }, phases: [PHASE] }).join("\n");
+  assert.ok(errors.includes("operandum › placement"));
+  assert.ok(errors.includes("operandum › position"));
+});
