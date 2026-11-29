@@ -21,7 +21,7 @@ test("defaults are filled in and durations become ms", () => {
   assert.equal(config.phases[0].end.duration, 180000);
   assert.equal(config.phases[0].reinforcer.collect_window, 3000);
   assert.equal(config.phases[0].keys.left, "active");
-  assert.equal(config.phases[0].keys.right, "hidden");
+  assert.equal(config.phases[0].keys.right, "inactive", "the other keys stay visible, greyed");
 });
 
 test("a phase value overrides the session value", () => {

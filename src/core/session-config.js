@@ -223,10 +223,11 @@
     checkEnd(check.at("end"), phase.end, true);
 
     // Keys: by default, the keys of the schedule are active and the other
-    // keys are hidden. "keys" can show a key as inactive (greyed).
+    // keys stay visible but inactive (greyed), so that the participant
+    // always sees the three keys. "keys" can hide a key ("hidden").
     const used = (phase.schedule && (phase.schedule.keys || [phase.schedule.key])) || [];
     const keys = {};
-    KEYS.forEach((k) => { keys[k] = used.includes(k) ? "active" : "hidden"; });
+    KEYS.forEach((k) => { keys[k] = used.includes(k) ? "active" : "inactive"; });
     if (phase.keys !== undefined) {
       if (!isObject(phase.keys)) {
         check.fail("keys", "un objet est attendu, par ex. {\"center\": \"inactive\"}.");

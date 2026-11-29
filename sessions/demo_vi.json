@@ -21,10 +21,9 @@
   "phases": [
     {
       "name": "vi10_left",
-      "comment": "VI 10 s sur la clé gauche ; les deux autres clés sont visibles mais inactives.",
+      "comment": "VI 10 s sur la clé gauche ; les deux autres clés restent visibles, grisées (réglage par défaut).",
       "instructions": "phase",
       "schedule": {"type": "VI", "mean": "10 s", "key": "left"},
-      "keys": {"center": "inactive", "right": "inactive"},
       "end": {"duration": "2 min", "reinforcers": 20}
     },
     {
