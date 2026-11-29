@@ -1,0 +1,79 @@
+// =====================================================================
+// Consignes données aux participants — version française
+// =====================================================================
+// Ce fichier contient TOUT le texte que lit le participant. On peut le
+// modifier avec n'importe quel éditeur de texte (TextEdit en mode « texte
+// brut », Bloc-notes, etc.), sans toucher au code.
+//
+// Mode d'emploi :
+//   [ecran: nom]    commence un écran. Le « nom » (sans espace ni accent)
+//                   est celui qu'on écrit dans le fichier de session :
+//                   start_instructions, instructions d'une phase,
+//                   end_instructions. Le même nom doit exister dans la
+//                   version anglaise.
+//   # Titre         un titre ; ## Sous-titre pour un titre plus petit
+//   **gras**        du texte en gras ; *italique* en italique
+//   - élément       une liste à puces
+//   {variable}      remplacé par une valeur au moment de l'affichage :
+//                   {points_total}  points gagnés depuis le début
+//                   {phase_points}  points gagnés pendant la phase précédente
+//                   {phase_number}  numéro de la phase qui commence
+//                   {phase_count}   nombre de phases de la session
+//                   {participant_id} code du participant
+//                   ou toute variable définie dans "variables" du fichier
+//                   de session (ici {duration_text})
+//   ligne vide      nouveau paragraphe
+//   // texte        commentaire, jamais affiché
+//
+//   [messages]      textes courts de l'interface (boutons, avis),
+//                   un par ligne : nom = texte
+// =====================================================================
+
+[messages]
+continue = Continuer
+collect = Collecter
+points = Points
+paused = La tâche est en pause. Cliquez sur le bouton pour reprendre.
+resume = Reprendre
+saving = Enregistrement de vos données, merci de patienter…
+saved = Vos données ont bien été enregistrées.
+downloaded = Le fichier de données a été téléchargé sur cet ordinateur.
+save_failed = Vos données n'ont pas pu être envoyées. Téléchargez le fichier et transmettez-le à l'expérimentateur.
+download = Télécharger le fichier de données
+redirect = Vous allez être redirigé vers Prolific.
+end = La session est terminée. Merci !
+stopped = La session a été interrompue.
+prolific_missing = Cette étude doit être ouverte depuis Prolific.
+participant_code = Code participant
+start = Commencer
+
+[ecran: welcome]
+# Bienvenue
+
+Merci de participer à cette étude. Elle dure {duration_text}.
+
+Installez-vous confortablement et fermez les autres fenêtres. Vous pouvez répondre avec la **souris** ou avec les **flèches du clavier**.
+
+[ecran: task]
+# Votre tâche
+
+Des ronds bleus vont apparaître à l'écran. Vous pouvez cliquer dessus autant que vous voulez.
+
+De temps en temps, un bouton **Collecter** apparaît : cliquez dessus rapidement pour gagner des points. S'il disparaît avant votre clic, les points sont perdus.
+
+- Clavier : flèche gauche, flèche haut et flèche droite pour les ronds
+- Barre d'espace pour **Collecter**
+
+Votre objectif est de gagner le plus de points possible.
+
+[ecran: phase]
+## Partie {phase_number} sur {phase_count}
+
+Vous avez {points_total} points.
+
+Cliquez sur **Continuer** quand vous êtes prêt.
+
+[ecran: end]
+# Merci !
+
+Vous avez gagné **{points_total} points** au total.

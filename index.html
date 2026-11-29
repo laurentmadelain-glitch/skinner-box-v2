@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  Skinner box V2 — entry point.
+  The same file works on Pavlovia, on any web server (GitHub Pages, lab
+  server) and opened directly from a folder (double-click).
+  Scripts are plain files loaded in order; there is no library and no
+  build step. To add a schedule, add its <script> line below.
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skinner box</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app"><p class="sb-loading">Chargement…</p></div>
+
+  <!-- core -->
+  <script src="src/core/time.js"></script>
+  <script src="src/core/random.js"></script>
+  <!-- schedules -->
+  <script src="src/schedules/registry.js"></script>
+  <script src="src/schedules/intervals.js"></script>
+  <script src="src/schedules/vi.js"></script>
+  <script src="src/schedules/ext.js"></script>
+  <!-- session -->
+  <script src="src/core/session-config.js"></script>
+  <script src="src/core/instructions.js"></script>
+  <script src="src/core/recorder.js"></script>
+  <script src="src/core/phase.js"></script>
+  <!-- input / output -->
+  <script src="src/io/prolific.js"></script>
+  <script src="src/io/pavlovia.js"></script>
+  <script src="src/io/destinations.js"></script>
+  <script src="src/ui/screen.js"></script>
+  <script src="src/core/session.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
