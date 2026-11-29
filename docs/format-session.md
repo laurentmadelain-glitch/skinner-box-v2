@@ -24,6 +24,7 @@ donnent un message en français qui nomme la phase et le champ.
 | `keyboard` | flèches gauche / haut / droite, espace pour Collecter | touches du clavier : `{"left": "ArrowLeft", "center": "ArrowUp", "right": "ArrowRight", "collect": " "}` |
 | `inactive_keys` | `"greyed"` | une clé inactive est grisée (`greyed`) ou invisible (`hidden`) |
 | `show_points` | `true` | afficher le compteur de points |
+| `operandum` | `{"placement": "alternate", "position": 12}` | le disque rouge sur lequel on clique (interface de la V1) : `alternate` alterne entre 12 h et 6 h après chaque réponse, `random` saute au hasard sur une des 12 positions (jamais deux fois la même de suite), `fixed` reste à `position` (1 à 12, comme sur un cadran) |
 | `response_consequence` | `{"feedback": 100, "refractory_period": 0, "cost": 0}` | après chaque réponse : la clé s'éclaire `feedback` ms ; elle n'accepte plus de réponse pendant `refractory_period` ms ; `cost` points sont retirés |
 | `reinforcer` | `{"points": 10, "collect_window": "3 s", "pause_during_collect": true, "require_collect": true}` | points par renforcement ; durée d'affichage du bouton Collecter ; horloges du programme suspendues pendant la collecte |
 | `end` | | fin de la session : `{"duration": "20 min", "reinforcers": 200}` (temps total des phases, pauses et consignes exclues) |

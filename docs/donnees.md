@@ -31,6 +31,8 @@ pas dans le nom du fichier, seulement à l'intérieur.
 | `key` | `left`, `center`, `right` ou `collect` |
 | `input_type` | `mouse`, `keyboard` ou `touch` |
 | `x`, `y` | position du clic en fraction de la fenêtre (0 à 1) |
+| `target_location` | réponse : position du disque rouge cliqué, de 1 à 12 comme sur un cadran |
+| `key_near` | clic hors cible : clé dans laquelle on a cliqué (par ex. un point gris), sinon null |
 | `points_total` | total de points après l'événement |
 | `schedule_state` | état du programme : `t_schedule_ms`, intervalle en cours, armé ou non |
 | `t_drawn_ms` | pour un changement d'affichage : instant où l'image a été dessinée |
@@ -45,7 +47,7 @@ pas dans le nom du fichier, seulement à l'intérieur.
 | `response` | réponse comptée sur une clé active (`irt_ms` : temps depuis la réponse précédente sur la même clé) |
 | `refractory_click` | clic pendant la période réfractaire, non compté |
 | `inactive_key_click` | clic sur une clé inactive |
-| `offkey_click` | clic hors des clés |
+| `offkey_click` | clic ailleurs que sur le disque rouge (points gris compris) |
 | `collect_period_click` | clic sur une clé pendant que le bouton Collecter est affiché, non compté |
 | `reinforcer_setup` | le VI est armé (`setup_at_ms` en temps du programme) |
 | `reinforcer_due` | renforcement produit (`points`) |

@@ -278,6 +278,13 @@
     c.keyboard = withDefaults(c.keyboard, DEFAULTS.keyboard);
     check.oneOf(c, "inactive_keys", ["greyed", "hidden"], DEFAULTS.inactive_keys);
     check.boolean(c, "show_points", DEFAULTS.show_points);
+    check.mark(c, "operandum");
+    c.operandum = withDefaults(c.operandum, { placement: "alternate", position: 12 });
+    const opCheck = check.at("operandum");
+    opCheck.oneOf(c.operandum, "placement", ["alternate", "random", "fixed"], "alternate");
+    opCheck.integer(c.operandum, "position", { min: 1, default: 12 });
+    if (c.operandum.position > 12) opCheck.fail("position", "une position de 1 à 12 (comme sur un cadran) est attendue.");
+    opCheck.unknown(c.operandum);
     check.boolean(c, "ask_participant_id", DEFAULTS.ask_participant_id);
     check.boolean(c, "fullscreen", DEFAULTS.fullscreen);
     check.duration(c, "max_hidden_duration", { positive: true, default: DEFAULTS.max_hidden_duration });

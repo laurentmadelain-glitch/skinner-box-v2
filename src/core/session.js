@@ -92,7 +92,12 @@
     let hiddenSince = null;
 
     // --- Screen and inputs -------------------------------------------------
-    const scr = SB.createScreen(options.root, { keyboard: config.keyboard, input: config.input, messages }, {
+    const scr = SB.createScreen(options.root, {
+      keyboard: config.keyboard, input: config.input, messages, operandum: config.operandum,
+      // Separate random stream for the red disk, so that its jumps do not
+      // change the VI intervals drawn with the same seed.
+      rng: SB.random.createRng((seed + 1) >>> 0),
+    }, {
       onKey(key, t, input) { if (accept(t, input, key)) phase && phase.keyResponse(key, t, input); },
       onCollect(t, input) { if (accept(t, input, "collect")) phase && phase.collectResponse(t, input); },
       onOffKey(t, input) { if (accept(t, input, null)) phase && phase.offKeyClick(t, input); },
@@ -304,7 +309,7 @@
     return endSession("complete", "last_phase");
 
     function restoreLayout() {
-      options.root.querySelector(".sb-keys").hidden = false;
+      scr.restore();
     }
   }
 
