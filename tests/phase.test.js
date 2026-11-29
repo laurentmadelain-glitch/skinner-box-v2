@@ -156,3 +156,12 @@ test("every event carries the common fields", () => {
   h.recorder.data.events.forEach((e) => fields.forEach((f) => assert.ok(f in e, `${e.event} has ${f}`)));
   JSON.parse(h.recorder.serialize()); // the file is valid JSON
 });
+
+test("events stay in time order when a click is dated before the last frame", () => {
+  const h = makePhase({ schedule: EXT, end: { duration: "1 min" } });
+  h.phase.update(1000);
+  h.phase.keyResponse("left", 990, { type: "mouse", x: 0.5, y: 0.5 });
+  h.phase.update(1010);
+  const times = h.recorder.data.events.map((e) => e.t_session_ms);
+  assert.deepEqual(times, times.slice().sort((a, b) => a - b));
+});

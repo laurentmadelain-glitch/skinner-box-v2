@@ -99,7 +99,12 @@
         schedule_state: null,
       };
       Object.assign(entry, fields);
-      data.events.push(entry);
+      // Keep the events in time order. A click is dated when the browser
+      // received it, which can be a few ms before the frame that was being
+      // handled; such an event is inserted at its place instead of at the end.
+      let i = data.events.length;
+      while (i > 0 && data.events[i - 1].t_session_ms > entry.t_session_ms) i--;
+      data.events.splice(i, 0, entry);
       dirty = true;
       return entry;
     }

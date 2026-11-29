@@ -62,3 +62,13 @@ test("VI: stop is idempotent and nothing happens afterwards", () => {
   vi.stop(20);
   assert.equal(vi.response(10000000, "left").reinforce, false);
 });
+
+test("VI: a click dated just before the set-up is not reinforced, even if a later frame already armed the schedule", () => {
+  // Case seen in a Firefox data file: interval 6296, frame at 6301, click dated 6291.
+  const { vi } = makeVI();
+  const interval = vi.state().interval_ms;
+  vi.update(interval + 5);                       // frame: set-up logged, armed
+  assert.equal(vi.response(interval - 5, "left").reinforce, false);
+  assert.equal(vi.state().armed, true, "the reinforcer still waits");
+  assert.equal(vi.response(interval + 500, "left").reinforce, true);
+});
