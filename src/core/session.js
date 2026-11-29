@@ -23,7 +23,7 @@
   "use strict";
   const SB = (globalThis.SB = globalThis.SB || {});
 
-  const SOFTWARE = { name: "skinner-box-v2", version: "0.2.0" };
+  const SOFTWARE = { name: "skinner-box-v2", version: "0.2.1" };
 
   function browserInfo() {
     // Only the name and version of the browser: the full "user agent" text
@@ -115,8 +115,10 @@
     let lastFrame = null;
     function frame(frameTime) {
       if (!loopRunning) return;
-      // performance.now() rather than the frame time: it is never earlier
-      // than the input events already handled, so event times stay ordered.
+      // performance.now() rather than the frame time, which can be older.
+      // A click handled after this frame may still be dated a few ms
+      // earlier (event.timeStamp): schedules judge it on its own time and
+      // the recorder files it in time order.
       const now = SB.time.now();
       if (phase && !phase.ended) {
         phase.update(now);

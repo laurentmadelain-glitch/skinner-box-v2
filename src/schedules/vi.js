@@ -75,7 +75,12 @@
       update,
       response(t) {
         const pending = update(t);
-        if (!armed) return pending;
+        // The set-up is judged on the response's own time, not only on the
+        // `armed` flag: a click is dated when the browser received it, and
+        // the frame loop may already have run a few ms later (seen in
+        // Firefox: set-up at 6296, frame at 6301, click dated 6291). Such a
+        // click came before the set-up and must not be reinforced.
+        if (!armed || t < intervalStart + interval) return pending;
         newInterval(t);
         return { reinforce: true, events: pending.events };
       },
